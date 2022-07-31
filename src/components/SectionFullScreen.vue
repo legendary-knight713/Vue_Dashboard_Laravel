@@ -1,39 +1,37 @@
 <script setup>
 import { computed } from 'vue'
-import { useMainStore } from '@/stores/main'
-import { sectionBgLogin, sectionBgLoginDark, sectionBgError, sectionBgErrorDark } from '@/colors'
-import SectionMain from '@/components/SectionMain.vue'
+import { useStyleStore } from '@/stores/style'
+import { gradientBgPurplePink, gradientBgDark, gradientBgPinkRed } from '@/colors'
 
 const props = defineProps({
   bg: {
     type: String,
     required: true,
-    validator: value => ['login', 'error'].includes(value)
+    validator: value => ['purplePink', 'pinkRed'].includes(value)
   }
 })
 
-const mainStore = useMainStore()
-
 const colorClass = computed(() => {
-  switch (props.bg) {
-    case 'login':
-      return mainStore.darkMode ? sectionBgLoginDark : sectionBgLogin
-    case 'error':
-      return mainStore.darkMode ? sectionBgErrorDark : sectionBgError
+  if (useStyleStore().darkMode) {
+    return gradientBgDark
   }
 
+  switch (props.bg) {
+    case 'purplePink':
+      return gradientBgPurplePink
+    case 'pinkRed':
+      return  gradientBgPinkRed
+  }
+  
   return ''
 })
 </script>
 
 <template>
-  <SectionMain
+  <div
     class="flex min-h-screen items-center justify-center"
     :class="colorClass"
   >
-    <slot
-      card-class="w-11/12 md:w-7/12 lg:w-6/12 xl:w-4/12 shadow-2xl"
-      card-rounded="rounded-lg"
-    />
-  </SectionMain>
+    <slot card-class="w-11/12 md:w-7/12 lg:w-6/12 xl:w-4/12 shadow-2xl" />
+  </div>
 </template>
